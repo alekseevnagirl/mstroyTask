@@ -1,5 +1,5 @@
 <template>
-  <Table />
+  <Table :items="items" />
 </template>
 
 <script setup lang="ts">
