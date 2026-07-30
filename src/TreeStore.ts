@@ -22,4 +22,15 @@ export class TreeStore {
   getChildren(id: string | number) {
     return this.items.filter(item => item.parent === id) || []
   }
+
+  getAllChildren(id: string | number) {
+    let children = this.getChildren(id)
+    let allChildren: TreeStoreItem[] = []
+    children.forEach((child) => {
+      allChildren.push(child)
+      let innerChildren = this.getAllChildren(child.id)
+      allChildren.push(...innerChildren)
+    })
+    return allChildren
+  }
 }
